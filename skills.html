@@ -51,6 +51,7 @@ html[data-theme] .ch{border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45),0
 .para h4{margin:0 0 4px;color:var(--r2);font-family:Cinzel,Georgia,serif;letter-spacing:.06em}.para p{margin:0 0 4px;line-height:1.8}.para>div{flex:1;min-width:0}
 .rd.hl .k{background:color-mix(in srgb,var(--r) 35%,transparent);border-radius:4px;padding:0 3px;font-weight:600}
 .rd.tn .pp{color:#ffd166;border-bottom:2px solid #ffd166}.rd.tn .pa{color:#7dd3fc;border-bottom:2px solid #7dd3fc}.rd.tn .pc{color:#6ee7b7;border-bottom:2px solid #6ee7b7}.lg{display:none}.rd.tn .lg{display:block}
+.sa{padding:2px 10px;font-size:12px}
 </style></head><body><div class="w">
 <header><div class="sub">⚔ The Study Skills Codex ⚔</div><h1>SKILLS</h1><div class="m">Reading · dictionary · linking ideas · synonyms · newspaper articles · word-building</div></header>
 <nav id="nav"><a id="hl" href="index.html" target="_blank" rel="noopener">🏠 Home Screen</a><span id="xp">⚔ 0 XP · Apprentice</span><button class="g" id="tg" style="padding:3px 10px" title="Change theme">🎨</button></nav>
@@ -60,9 +61,9 @@ const $=s=>document.querySelector(s),pretty=s=>s.replace(/'/g,'’'),norm=s=>s.t
 let xp=0;const RK=[[0,'Apprentice'],[60,'Warrior'],[160,'Champion'],[320,'Grand Master'],[600,'LEGEND']];
 function gain(n){xp+=n;$('#xp').textContent='⚔ '+xp+' XP · '+[...RK].reverse().find(x=>xp>=x[0])[1]}
 function mkQ(q){const[t,a]=q.split(' :: '),p=t.split('__'),d=document.createElement('div');d.className='q';d._a=a.split(' ; ').map(x=>x.split('|'));
-d.innerHTML='<span>'+p.map((x,i)=>esc(x)+(i<p.length-1?'<input autocomplete="off" spellcheck="false" style="width:'+(d._a[i][0].length>35?'100%':Math.min(Math.max(d._a[i][0].length*.6,9.5),28)+'em')+'">':'')).join('')+'</span><span class="r"></span>';return d}
-function mkM(m){const d=document.createElement('div');d.className='q mc';d._m=m;d.innerHTML='<div class="stm">'+m[0]+'</div>'+m[1].map((o,i)=>`<button class="g" data-i="${i}">${o}</button>`).join('')+'<span class="r"></span>';
-d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.i==m[2];d.className='q mc '+(ok?'ok':'no');d.lastChild.textContent=ok?'✔ Correct!':'✘ Wrong — try another answer';if(ok&&!d._p){d._p=1;gain(10)}}
+d.innerHTML='<span>'+p.map((x,i)=>esc(x)+(i<p.length-1?'<input autocomplete="off" spellcheck="false" style="width:'+(d._a[i][0].length>35?'100%':Math.min(Math.max(d._a[i][0].length*.6,9.5),28)+'em')+'">':'')).join('')+'</span><button class="g sa" title="Show the answer">👁 Answer</button><span class="r"></span>';d.querySelector('.sa').onclick=()=>{d._p=1;d.lastChild.textContent='Answer: '+pretty(d._a.map(x=>x[0]).join(' , '))};return d}
+function mkM(m){const d=document.createElement('div');d.className='q mc';d._m=m;d.innerHTML='<div class="stm">'+m[0]+'</div>'+m[1].map((o,i)=>`<button class="g" data-i="${i}">${o}</button>`).join('')+'<button class="g sa">👁 Answer</button><span class="r"></span>';
+d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('sa')){d._p=1;d.querySelectorAll('button')[m[2]].classList.add('good');d.lastChild.textContent='Answer: '+m[1][m[2]];return}const ok=+b.dataset.i==m[2];d.className='q mc '+(ok?'ok':'no');d.lastChild.textContent=ok?'✔ Correct!':'✘ Wrong — try another answer';if(ok&&!d._p){d._p=1;gain(10)}}
 return d}
 function chk(d){if(d._m)return d.classList.contains('ok');const ok=[...d.querySelectorAll('input')].every((i,k)=>d._a[k].map(norm).includes(norm(i.value)));d.className='q '+(ok?'ok':'no');d.lastChild.textContent=ok?'✔ Correct!':'✘ Wrong — try again';if(ok&&!d._p){d._p=1;gain(10)}return ok}
 function rev(d){if(d._m){d.querySelectorAll('button')[d._m[2]].classList.add('good');d.lastChild.textContent='Answer: '+d._m[1][d._m[2]]}else{d.querySelectorAll('input').forEach((i,k)=>i.value=pretty(d._a[k][0]));d.className='q';d.lastChild.textContent='Answer shown'}}
