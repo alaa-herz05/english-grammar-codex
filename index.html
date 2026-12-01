@@ -1,57 +1,77 @@
-<!DOCTYPE html><html lang="en" data-theme="legend"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Home Screen</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
+<!DOCTYPE html><html lang="en" data-theme="legend"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>English Skills (1)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#070707;--c:#121212;--c2:#1b1b1b;--r:#e11d2e;--r2:#ff6b78;--d:#7a0c14;--t:#ececec;--m:#a9a9a9;--ok:#2fd27a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}*{box-sizing:border-box}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#0b0b0b}
-body{margin:0;background:radial-gradient(900px 500px at 50% -100px,#4d050b,transparent 70%),var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:980px;margin:0 auto;padding:0 14px 60px}h1,h2,h3,.cz{font-family:Cinzel,Georgia,serif}
-header{text-align:center;padding:36px 0 16px}h1{font-size:clamp(40px,11vw,86px);margin:0;letter-spacing:.12em;color:#fff;text-shadow:0 0 22px var(--r),0 0 60px #8a0010}
-.sub{color:var(--r2);letter-spacing:.28em;font-size:12px;text-transform:uppercase}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0b0b0bf0;border-bottom:1px solid var(--d);display:flex;gap:6px;overflow-x:auto;padding:8px 10px;align-items:center}
-nav a{border:1px solid var(--d);border-radius:20px;padding:3px 11px;color:var(--t);text-decoration:none;font-size:13px;white-space:nowrap}nav a:hover{background:var(--r)}
-#xp{margin-left:auto;white-space:nowrap;color:var(--r2);font:700 13px Cinzel,serif;padding-left:8px}
-.ch{background:linear-gradient(180deg,var(--c),#0c0c0c);border:1px solid #2a0a0d;border-top:3px solid var(--r);border-radius:14px;padding:18px;margin:22px 0;box-shadow:0 0 30px #e11d2e14}
-.rune{display:inline-block;background:var(--r);color:#000;font:800 14px Cinzel,serif;padding:2px 10px;border-radius:4px;margin-right:10px;vertical-align:middle}
-h2{margin:0;font-size:25px;color:#fff}h3{color:var(--r2);font-size:15px;margin:20px 0 8px;letter-spacing:.08em}b{color:var(--r2)}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #3a1015;padding:6px 9px;text-align:left;vertical-align:top}th{background:#2a070b;color:#fff}
-.ex{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px}.ex li{background:var(--c2);border-left:3px solid var(--r);padding:6px 10px;border-radius:4px}
-.tip{background:#2a070b;border:1px dashed var(--r);border-radius:8px;padding:8px 12px;margin:10px 0}
-.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.idx a{background:var(--c2);border:1px solid var(--d);border-radius:10px;padding:10px;color:var(--t);text-decoration:none}.idx a:hover{border-color:var(--r);box-shadow:0 0 14px #e11d2e55}.idx small{display:block;color:var(--m)}
-.qz{counter-reset:q}.q{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--c2);padding:8px 10px;border-radius:8px;margin:6px 0;border:1px solid transparent;counter-increment:q}
-.q::before{content:counter(q);background:var(--d);color:#fff;min-width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px}
-input{background:#000;border:1px solid var(--r);color:#fff;border-radius:6px;padding:4px 8px;font:inherit;width:9.5em;max-width:100%}
-.q.ok{border-color:var(--ok)}.q.no{border-color:var(--r)}.r,.m{font-size:13px;color:var(--m)}.q.ok .r{color:var(--ok)}.q.no .r{color:var(--r2)}
-button{background:var(--r);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}button.g{background:#222;border:1px solid var(--d)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.tool,.trn{background:#1a0508;border:1px solid var(--d);border-radius:10px;padding:10px 12px;margin:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-img{max-width:100%;border-radius:8px;border:1px solid var(--d);display:block;margin:10px 0}summary{cursor:pointer;color:var(--r2)}
-html[data-theme=legend]{--bg:#070707;--c:#121212;--c2:#1b1b1b;--r:#e11d2e;--r2:#ff6b78;--d:#7a0c14;--t:#ececec;--m:#a9a9a9;--g:#4d050b;--nb:#0b0b0b;--bd:#2a0a0d;--th:#2a070b;--tb:#3a1015;--tl:#1a0508;--rt:#000;--bt:#fff}
-html[data-theme=english]{--bg:#0a1a33;--c:#10294d;--c2:#183962;--r:#c8102e;--r2:#ffd166;--d:#35588f;--t:#f6f1e7;--m:#b9c6da;--g:#1f4c92;--nb:#081529;--bd:#254573;--th:#14305a;--tb:#2b4d80;--tl:#0f2547;--rt:#fff;--bt:#fff}
-html[data-theme=emerald]{--bg:#06140f;--c:#0d2219;--c2:#143325;--r:#10b981;--r2:#6ee7b7;--d:#14644a;--t:#e8f5ee;--m:#9bbfae;--g:#0b5a3d;--nb:#050f0b;--bd:#12432f;--th:#0c3324;--tb:#17543d;--tl:#0a2519;--rt:#00130c;--bt:#00130c}
-html[data-theme] body{background:radial-gradient(900px 500px at 50% -100px,var(--g),transparent 70%),var(--bg)}
-html[data-theme] body::before,html[data-theme] nav{background:var(--nb)}
-html[data-theme] .ch{border-color:var(--bd);border-top-color:var(--r);background:linear-gradient(180deg,var(--c),var(--bg));box-shadow:0 0 30px color-mix(in srgb,var(--r) 10%,transparent)}
-html[data-theme] th{background:var(--th)}html[data-theme] th,html[data-theme] td{border-color:var(--tb)}
-html[data-theme] .tip{background:var(--th)}html[data-theme] .tool,html[data-theme] .trn{background:var(--tl)}
-html[data-theme] input{background:var(--bg)}html[data-theme] .rune{color:var(--rt)}
-html[data-theme] button{color:var(--bt)}html[data-theme] button.g{background:var(--c2);color:var(--t)}
-html[data-theme=english] h1,html[data-theme=english] h2,html[data-theme=english] h3,html[data-theme=english] .cz,html[data-theme=english] #xp{font-family:Georgia,"Times New Roman",serif}
-.idx a.soon{opacity:.55;border-style:dashed;cursor:default}
-h1{text-shadow:0 2px 26px color-mix(in srgb,var(--r) 55%,transparent);font-weight:800}h2{letter-spacing:.04em}
-html[data-theme] .ch{border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.04) inset}
-.idx a,button,.q{transition:.18s}.idx a:hover{transform:translateY(-2px)}button:hover{filter:brightness(1.12)}nav{backdrop-filter:blur(8px)}
-.tf{display:flex;gap:6px}.tf button{padding:4px 14px}
-</style></head><body><div class="w">
-<header><div class="sub">⚔ Welcome ⚔</div><h1 style="font-size:clamp(30px,7.5vw,86px)">English language</h1><div class="m">Choose a page and start studying</div></header>
-<nav><a style="background:var(--r)">🏠 Home Screen</a><a id="sl" href="https://claude.ai/artifact/PvWfqYrKB1viair5nkcLbU" target="_blank" rel="noopener">✨ Skills</a><a id="gl" href="https://claude.ai/artifact/DaKnHmpHyXM2d683arZKqe" target="_blank" rel="noopener">📖 Grammer</a><button class="g" id="tg" style="margin-left:auto;padding:3px 10px" title="Change theme">🎨</button></nav>
-<section class="ch" id="index"><h2><span class="rune">01</span>PAGES</h2><div class="m">Tap a page to open it</div><br><div class="idx">
-<a id="gc" href="https://claude.ai/artifact/DaKnHmpHyXM2d683arZKqe" target="_blank" rel="noopener"><b class="cz">01</b> Grammer<small>Units 1 · 3 · 5 · 10 · 11 · 13 — rules, book exercises &amp; battles</small></a>
-<a id="sc" href="https://claude.ai/artifact/PvWfqYrKB1viair5nkcLbU" target="_blank" rel="noopener"><b class="cz">02</b> Skills<small>Reading methods · dictionary · linking ideas · synonyms · newspaper articles · word-building</small></a></div></section>
-<div id="thm" hidden></div></div>
+:root{--bg:#07070a;--s:#111116;--s2:#1a1a21;--a:#e11d2e;--a2:#ff6b78;--t:#f2f2f4;--m:#9a9aa6;--bd:rgba(255,255,255,.09);--o1:#7a0c14;--o2:#3a0a5c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html[data-theme=english]{--bg:#081529;--s:#0f2547;--s2:#173a66;--a:#c8102e;--a2:#ffd166;--t:#f6f1e7;--m:#b4c3da;--bd:rgba(255,255,255,.12);--o1:#1f4c92;--o2:#c8102e}
+html[data-theme=emerald]{--bg:#05130e;--s:#0c2219;--s2:#133325;--a:#10b981;--a2:#6ee7b7;--t:#e8f5ee;--m:#9bbfae;--bd:rgba(255,255,255,.1);--o1:#0b5a3d;--o2:#065f46}
+html[data-theme=pearl]{--bg:#f6f4ef;--s:#ffffff;--s2:#eceae3;--a:#4f46e5;--a2:#4338ca;--t:#1c1b22;--m:#6a6975;--bd:rgba(0,0,0,.1);--o1:#c7d2fe;--o2:#fbcfe8;color-scheme:light}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--t);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;animation:fl 14s ease-in-out infinite alternate;pointer-events:none}
+.o1{width:46vw;height:46vw;background:var(--o1);top:-12vw;left:-10vw}.o2{width:40vw;height:40vw;background:var(--o2);bottom:-10vw;right:-8vw;animation-delay:-6s}
+@keyframes fl{to{transform:translate(6vw,5vh) scale(1.12)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:10px;padding:10px clamp(14px,4vw,48px);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.logo{font:900 18px 'Playfair Display',Georgia,serif;letter-spacing:.04em}.logo i{color:var(--a2);font-style:normal}
+.sp{flex:1}.dots{display:flex;gap:8px}.dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0;transition:.2s}
+.dots button.on{border-color:var(--t);transform:scale(1.18)}
+main{position:relative;z-index:1;min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,56px);padding:clamp(24px,6vh,70px) clamp(14px,4vw,48px)}
+.hero{text-align:center}.tag{display:inline-block;border:1px solid var(--bd);background:var(--s);padding:5px 16px;border-radius:99px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--a2)}
+h1{font:900 clamp(44px,9.5vw,128px)/1.02 'Playfair Display',Georgia,serif;margin:18px 0 10px;background:linear-gradient(120deg,var(--t) 30%,var(--a2) 75%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--m);font-size:clamp(15px,2vw,20px);margin:0 auto;max-width:640px;min-height:1.6em}
+.stats{display:flex;justify-content:center;gap:clamp(18px,5vw,56px);margin-top:26px;flex-wrap:wrap}
+.stats div{text-align:center}.stats b{display:block;font:800 clamp(26px,4vw,40px) 'Playfair Display',serif;color:var(--a2)}.stats span{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.15em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(14px,2vw,28px);width:100%;max-width:1400px;margin:0 auto}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;min-height:280px;padding:clamp(22px,3vw,36px);border-radius:24px;background:linear-gradient(160deg,var(--s2),var(--s));border:1px solid var(--bd);color:var(--t);text-decoration:none;overflow:hidden;transform-style:preserve-3d;transition:transform .15s,border-color .3s,box-shadow .3s;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--a) 28%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--a);box-shadow:0 24px 60px rgba(0,0,0,.35)}.card:hover::after{opacity:1}
+.num{font:900 64px/1 'Playfair Display',serif;color:var(--a);opacity:.9}.ic{font-size:40px}
+.card h2{margin:0;font:800 clamp(26px,3vw,36px) 'Playfair Display',serif}.card p{margin:0;color:var(--m)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.chips span{font-size:12px;padding:3px 11px;border-radius:99px;border:1px solid var(--bd);background:color-mix(in srgb,var(--a) 10%,transparent)}
+.go{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--a2)}.go em{font-style:normal;transition:transform .25s}.card:hover .go em{transform:translateX(8px)}
+.seen{position:absolute;top:18px;right:18px;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--a);color:#fff;display:none}.card.v .seen{display:block}
+.tip{max-width:760px;margin:0 auto;width:100%;display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:18px;background:var(--s);border:1px solid var(--bd)}
+.tip p{margin:0;flex:1;font-size:15px}.tip button{border:0;border-radius:12px;background:var(--a);color:#fff;font:600 14px Inter,sans-serif;padding:9px 16px;cursor:pointer;transition:.2s}.tip button:hover{filter:brightness(1.15);transform:scale(1.05)}
+@media(max-width:560px){.tip{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<nav><div class="logo">English <i>Skills</i> (1)</div><div class="sp"></div><div class="dots" id="dots" role="group" aria-label="Theme"></div></nav>
+<main>
+<section class="hero"><span class="tag">✦ Welcome ✦</span><h1>English Skills (1)</h1><p class="lead" id="lead"></p>
+<div class="stats"><div><b data-n="2">0</b><span>Pages</span></div><div><b data-n="6">0</b><span>Grammar units</span></div><div><b data-n="6">0</b><span>Skill topics</span></div></div></section>
+<section class="grid">
+<a class="card" id="gc" data-k="g" target="_blank" rel="noopener" href="https://claude.ai/artifact/DaKnHmpHyXM2d683arZKqe"><span class="seen">✓ Visited</span><div class="num">01</div><h2>Grammar</h2><p>Rules, book exercises and battles to master every unit.</p><div class="chips"><span>Unit 1</span><span>Unit 3</span><span>Unit 5</span><span>Unit 10</span><span>Unit 11</span><span>Unit 13</span></div><div class="go">Open page <em>→</em></div></a>
+<a class="card" id="sc" data-k="s" target="_blank" rel="noopener" href="https://claude.ai/artifact/PvWfqYrKB1viair5nkcLbU"><span class="seen">✓ Visited</span><div class="num">02</div><h2>Skills</h2><p>Practical reading and vocabulary skills you can use right away.</p><div class="chips"><span>Reading methods</span><span>Dictionary</span><span>Linking ideas</span><span>Synonyms</span><span>Newspaper articles</span><span>Word-building</span></div><div class="go">Open page <em>→</em></div></a>
+</section>
+<section class="tip"><p id="tp"></p><button id="nt">💡 New tip</button></section>
+</main>
 <script>
-const SK=/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol=='file:'?'skills.html':'https://claude.ai/artifact/PvWfqYrKB1viair5nkcLbU',G=/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol=='file:'?'grammer.html':'https://claude.ai/artifact/DaKnHmpHyXM2d683arZKqe',TH=[['legend','⚔ Legendary Black & Red'],['english','🇬🇧 English Language'],['emerald','🌿 Emerald Scholar']],B=document.getElementById('thm');
-function setTh(k){document.documentElement.dataset.theme=k;try{localStorage.setItem('gth',k)}catch(e){}[...B.children].forEach(b=>b.className=b.dataset.k==k?'':'g');document.querySelectorAll('#gc,#gl').forEach(a=>a.href=G+'#'+k);document.querySelectorAll('#sc,#sl').forEach(a=>a.href=SK+'#'+k)}
-B.innerHTML=TH.map(x=>`<button data-k="${x[0]}">${x[1]}</button>`).join('');B.onclick=e=>e.target.dataset.k&&setTh(e.target.dataset.k);
-let k=location.hash.slice(1);if(!TH.some(x=>x[0]==k)){k='legend';try{k=localStorage.getItem('gth')||k}catch(e){}}setTh(TH.some(x=>x[0]==k)?k:'legend');
-document.getElementById('tg').onclick=()=>setTh(TH[(TH.findIndex(x=>x[0]==document.documentElement.dataset.theme)+1)%TH.length][0]);
+const TH=[['legend','#e11d2e'],['english','#c8102e'],['emerald','#10b981'],['pearl','#4f46e5']],D=document.getElementById('dots'),H=document.documentElement;
+const L={g:'https://claude.ai/artifact/DaKnHmpHyXM2d683arZKqe',s:'https://claude.ai/artifact/PvWfqYrKB1viair5nkcLbU'};
+function setTh(k){H.dataset.theme=k;try{localStorage.setItem('es1',k)}catch(e){}
+[...D.children].forEach(b=>b.classList.toggle('on',b.dataset.k==k));
+document.getElementById('gc').href=L.g+'#'+k;document.getElementById('sc').href=L.s+'#'+k}
+D.innerHTML=TH.map(x=>`<button data-k="${x[0]}" title="${x[0]}" style="background:${x[1]}"></button>`).join('');
+D.onclick=e=>e.target.dataset.k&&setTh(e.target.dataset.k);
+let k=location.hash.slice(1);
+if(!TH.some(x=>x[0]==k)){k=matchMedia('(prefers-color-scheme: light)').matches?'pearl':'legend';try{k=localStorage.getItem('es1')||k}catch(e){}}
+setTh(TH.some(x=>x[0]==k)?k:'legend');
+// typing effect
+const T='Choose a page and start studying.';let i=0;const lead=document.getElementById('lead');
+(function ty(){lead.textContent=T.slice(0,i++);if(i<=T.length)setTimeout(ty,38)})();
+// counters
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let c=0;const id=setInterval(()=>{el.textContent=++c;if(c>=n)clearInterval(id)},140)});
+// card tilt + glow + visited
+document.querySelectorAll('.card').forEach(c=>{
+ try{if(localStorage.getItem('v_'+c.dataset.k))c.classList.add('v')}catch(e){}
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');
+  c.style.transform=`perspective(900px) rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*8}deg) translateY(-4px)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='');
+ c.addEventListener('click',()=>{c.classList.add('v');try{localStorage.setItem('v_'+c.dataset.k,1)}catch(e){}})});
+// tips
+const TP=['Read the whole text once quickly before checking any new word.','Guess meaning from context first, then confirm in the dictionary.','Learn words in families: build, builder, building, rebuild.','Linking words (however, therefore) show how ideas connect.','Review a grammar unit twice, a day apart, to remember it longer.','Read one short newspaper article every day.'];
+let ti=0;const tp=document.getElementById('tp');tp.textContent='💡 '+TP[0];
+document.getElementById('nt').onclick=()=>{ti=(ti+1)%TP.length;tp.textContent='💡 '+TP[ti]};
 </script></body></html>
