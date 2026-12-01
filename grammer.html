@@ -43,6 +43,7 @@ html[data-theme] .ch{border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45),0
 .idx a,button,.q{transition:.18s}.idx a:hover{transform:translateY(-2px)}button:hover{filter:brightness(1.12)}nav{backdrop-filter:blur(8px)}
 .tf{display:flex;gap:6px}.tf button{padding:4px 14px}
 .stm{flex:1 1 60%;font-weight:600;color:var(--r2)}.tr label{display:flex;flex-direction:column;flex:1 1 240px;gap:2px}.tr input{width:100%}.hb{padding:2px 10px}
+.sa{padding:2px 10px;font-size:12px}
 </style></head><body><div id="grammer" class="w">
 <header><div class="sub">⚔ The Grammar Codex ⚔</div><h1>GRAMMER</h1><div class="m">Units 1 · 3 · 5 · 10 · 11 · 13 — rules, examples, book exercises &amp; battles</div></header>
 <nav id="nav"><a href="https://claude.ai/artifact/YHC7v7rAuwbjN6kti3QpS8" target="_blank" rel="noopener">🏠 Home Screen</a><span id="xp">⚔ 0 XP · Apprentice</span><button class="g" id="tg" style="padding:3px 10px" title="Change theme">🎨</button></nav>
@@ -54,7 +55,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let xp=0;const RK=[[0,'Apprentice'],[60,'Warrior'],[160,'Champion'],[320,'Grand Master'],[600,'LEGEND']];
 function gain(n){xp+=n;$('#xp').textContent='⚔ '+xp+' XP · '+[...RK].reverse().find(x=>xp>=x[0])[1]}
 function mkQ(q){const[t,a]=q.split(' :: '),p=t.split('__'),d=document.createElement('div');d.className='q';d._a=a.split(' ; ').map(x=>x.split('|'));
-d.innerHTML='<span>'+p.map((x,i)=>esc(x)+(i<p.length-1?'<input autocomplete="off" spellcheck="false" style="width:'+Math.min(Math.max(d._a[i][0].length*.6,9.5),28)+'em">':'')).join('')+'</span><span class="r"></span>';return d}
+d.innerHTML='<span>'+p.map((x,i)=>esc(x)+(i<p.length-1?'<input autocomplete="off" spellcheck="false" style="width:'+Math.min(Math.max(d._a[i][0].length*.6,9.5),28)+'em">':'')).join('')+'</span><button class="g sa" title="Show the answer">👁 Answer</button><span class="r"></span>';d.querySelector('.sa').onclick=()=>{d._p=1;d.lastChild.textContent='Answer: '+pretty(d._a.map(x=>x[0]).join(' , '))};return d}
 function chk(d){const ok=[...d.querySelectorAll('input')].every((i,k)=>d._a[k].map(norm).includes(norm(i.value)));d.className='q '+(ok?'ok':'no');d.lastChild.textContent=ok?'✔ Correct!':'✘ Try again';if(ok&&!d._p){d._p=1;gain(10)}return ok}
 function rq(el,list){el.innerHTML='';el.classList.add('qz');const bar=document.createElement('div');bar.className='bar';bar.innerHTML='<button>Check all</button><button class="g">Show answers</button><button class="g">Reset</button><b></b>';
 const qs=list.map(mkQ),box=document.createElement('div');qs.forEach(d=>box.append(d));el.append(bar,box);const [a,b,c]=bar.querySelectorAll('button'),sc=bar.lastChild;
@@ -111,8 +112,8 @@ U.forEach(u=>{const x=X[u.id];if(x){if(x.p)u.html=x.p+(u.html||'');u.q=u.q.conca
 
 const AV=s=>s.split('|').flatMap(x=>[x,x.replace(/\b(is|are|was|were|does|do|did) not\b/i,'$1n’t'),x.replace(/\b(is|are|was|were|does|do|did)n’t\b/i,'$1 not'),x.replace(/^(she|he|it) isn’t/i,'$1’s not'),x.replace(/^(we|you|they) aren’t/i,'$1’re not')]).map(norm);
 function mkTr(s,mode){const[st,yn,ng,wh]=s.split(' // '),d=document.createElement('div');d.className='q tr';d._tr=mode=='w'?[wh]:[yn,ng];const L=mode=='w'?['WH-question']:['Yes/No question','Negative sentence'];
-d.innerHTML=`<div class="stm">“${esc(st)}”</div>`+L.map(l=>`<label><span class="m">${l}</span><input autocomplete="off" spellcheck="false"></label>`).join('')+'<button class="g hb" title="Hint">💡</button><span class="r"></span>';
-d.querySelector('.hb').onclick=()=>{const ins=[...d.querySelectorAll('input')],k=ins.findIndex((i,k)=>!AV(d._tr[k]).includes(norm(i.value)));d.lastChild.textContent=k<0?'✔ All good!':'💡 Starts with “'+pretty(d._tr[k].split('|')[0].split(' ')[0])+'…”'};return d}
+d.innerHTML=`<div class="stm">“${esc(st)}”</div>`+L.map(l=>`<label><span class="m">${l}</span><input autocomplete="off" spellcheck="false"></label>`).join('')+'<button class="g hb" title="Hint">💡</button><button class="g sa">👁 Answer</button><span class="r"></span>';
+d.querySelector('.hb').onclick=()=>{const ins=[...d.querySelectorAll('input')],k=ins.findIndex((i,k)=>!AV(d._tr[k]).includes(norm(i.value)));d.lastChild.textContent=k<0?'✔ All good!':'💡 Starts with “'+pretty(d._tr[k].split('|')[0].split(' ')[0])+'…”'};d.querySelector('.sa').onclick=()=>{d._p=1;d.lastChild.textContent='Answer: '+d._tr.map(x=>pretty(x.split('|')[0])).join('  ·  ')};return d}
 function chk(d){let ok=true;if(d._tr)[...d.querySelectorAll('input')].forEach((i,k)=>{const g=AV(d._tr[k]).includes(norm(i.value));ok=ok&&g;i.style.borderColor=g?'var(--ok)':'var(--r)'});else ok=[...d.querySelectorAll('input')].every((i,k)=>d._a[k].map(norm).includes(norm(i.value)));
 d.className='q'+(d._tr?' tr ':' ')+(ok?'ok':'no');d.lastChild.textContent=ok?'✔ Correct!':'✘ Wrong — try again (💡 gives a hint)';if(ok&&!d._p){d._p=1;gain(d._tr?15:10)}return ok}
 function rev(d){d.className='q'+(d._tr?' tr':'');if(d._tr){d.querySelectorAll('input').forEach((i,k)=>i.value=pretty(d._tr[k].split('|')[0]));d.lastChild.textContent='Answer shown'}else{d.querySelectorAll('input').forEach((i,k)=>i.value=d._a[k][0]);d.lastChild.textContent='Answer: '+pretty(d._a.map(x=>x[0]).join(' , '))}}
@@ -142,7 +143,14 @@ s.innerHTML=`<h2><span class="rune">${u.r}</span>${u.t}</h2><div class="m">${u.s
 main.append(s);const z=s.querySelector('.quiz');
 if(u.q)rq(z,u.q,TR[u.id]);else{const go=()=>rq(z,[...ALL].sort(()=>Math.random()-.5).slice(0,20),Object.values(TR).flat().sort(()=>Math.random()-.5).slice(0,10));z.before(Object.assign(document.createElement('button'),{textContent:'⚔ New battle',onclick:go}));go()}});
 document.querySelectorAll('.tool').forEach(t=>{const i=t.querySelector('input'),o=t.querySelector('.o');i.oninput=()=>{const v=i.value.trim().toLowerCase();o.textContent=v?pretty(F[t.dataset.t](v)):''}});
-document.querySelectorAll('.trn').forEach(el=>{let c,st=0;const nx=()=>{c=IR[Math.random()*IR.length|0];el.innerHTML=`<b>🗡 Irregular Duel</b><span class="cz" style="font-size:20px">${c[0]}</span> → <input placeholder="past form"><button>Strike</button><span class="r"></span><span>🔥 streak <b>${st}</b></span>`;const i=el.querySelector('input'),r=el.querySelector('.r'),go=()=>{if(norm(i.value)==c[1]){st++;gain(5);nx()}else{st=0;r.textContent='✘ '+c[1];setTimeout(nx,1300)}};el.querySelector('button').onclick=go;i.onkeydown=e=>e.key=='Enter'&&go()};nx()});
+document.querySelectorAll('.trn').forEach(el=>{let c,st=0,best=0;
+el.innerHTML='<b>🗡 Irregular Duel</b><span class="cz du" style="font-size:22px"></span> → <input class="di" placeholder="type the past form" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text"><button class="ds">Strike</button><button class="g dn">Next ➜</button><button class="g da">👁 Answer</button><span class="r dr"></span><span>🔥 streak <b class="st">0</b> · best <b class="bs">0</b></span>';
+const q=s=>el.querySelector(s),i=q('.di');
+const nx=f=>{c=IR[Math.random()*IR.length|0];q('.du').textContent=c[0];i.value='';i.style.borderColor='';q('.dr').textContent='';if(f)i.focus()};
+const go=()=>{const v=norm(i.value);if(!v){q('.dr').textContent='Type the past form first';return}
+if(v==c[1]){st++;best=Math.max(best,st);gain(5);q('.st').textContent=st;q('.bs').textContent=best;q('.dr').textContent='✔ Correct!';setTimeout(()=>nx(1),600)}
+else{st=0;q('.st').textContent=0;i.style.borderColor='var(--r)';q('.dr').textContent='✘ Try again (or tap 👁 Answer)'}};
+q('.ds').onclick=go;q('.dn').onclick=()=>nx(1);q('.da').onclick=()=>{st=0;q('.st').textContent=0;q('.dr').textContent='Answer: '+c[1]};i.onkeydown=e=>{if(e.key=='Enter')go()};nx()});
 const TH=[['legend','⚔ Legendary Black & Red'],['english','🇬🇧 English Language'],['emerald','🌿 Emerald Scholar']];
 function setTh(k){document.documentElement.dataset.theme=k;try{localStorage.setItem('gth',k)}catch(e){}document.querySelectorAll('#thm button').forEach(b=>b.className=b.dataset.k==k?'':'g');const a=document.querySelector('#nav a[target]');if(a)a.href=(/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol=='file:'?'index.html':'https://claude.ai/artifact/YHC7v7rAuwbjN6kti3QpS8')+'#'+k}
 $('#tg').onclick=()=>setTh(TH[(TH.findIndex(x=>x[0]==document.documentElement.dataset.theme)+1)%TH.length][0]);
