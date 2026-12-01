@@ -70,7 +70,7 @@ nav#nav a{border:1px solid var(--bd);background:var(--c)}nav#nav a.cur{backgroun
 @media(prefers-reduced-motion:reduce){.orb{animation:none}}
 </style></head><body><div class="orb o1"></div><div class="orb o2"></div><div class="w">
 <header><div class="sub">⚔ The Study Skills Codex ⚔</div><h1>SKILLS</h1><div class="m">Reading · dictionary · linking ideas · synonyms · newspaper articles · word-building</div></header>
-<nav id="nav"><div class="logo">English <i>Skills</i> (1)</div><a id="hl" data-p="h" href="https://claude.ai/artifact/A6MmpqCRisEvoUkRcc9PT7" target="_blank" rel="noopener">🏠 Home</a><a data-p="g" href="https://claude.ai/artifact/XmQEd5zYStsJj7rVWLmeSN" target="_blank" rel="noopener">📖 Grammar</a><a data-p="s" href="https://claude.ai/artifact/9U8t5r5GpbV1sYitK9tYHN" target="_blank" rel="noopener" class=cur>✨ Skills</a><span id="xp">⚔ 0 XP · Apprentice</span><button class="g" id="tg" style="padding:3px 10px" title="Change theme">🎨</button></nav>
+<nav id="nav"><div class="logo">English <i>Skills</i> (1)</div><a id="hl" data-p="h" href="index.html">🏠 Home</a><a data-p="g" href="grammer.html">📖 Grammar</a><a data-p="s" href="skills.html" class=cur>✨ Skills</a><span id="xp">⚔ 0 XP · Apprentice</span><button class="g" id="tg" style="padding:3px 10px" title="Change theme">🎨</button></nav>
 <section class="ch" id="index"><h2>📜 THE INDEX</h2><div class="m">Tap a chapter. Every 🌐 button translates that box to Arabic.</div><br><div class="idx" id="idx"></div></section>
 <main id="main"></main></div><script>
 const $=s=>document.querySelector(s),pretty=s=>s.replace(/'/g,'’'),norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,;?!]/g,'').replace(/\s+/g,' ').trim(),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -167,9 +167,9 @@ idx.insertAdjacentHTML('beforeend',`<a href="#${u.id}"><b class="cz">${u.r}</b> 
 const s=document.createElement('section');s.className='ch';s.id=u.id;
 s.innerHTML=`<h2><span class="rune">${u.r}</span>${u.t}</h2><div class="m">${u.s}</div>${u.html||''}<h3>⚔ TRAINING GROUND</h3><div class="quiz"></div>`;main.append(s);const z=s.querySelector('.quiz');
 if(u.q)rq(z,u.q);else{const go=()=>rq(z,[...ALL].sort(()=>Math.random()-.5).slice(0,15));z.before(Object.assign(document.createElement('button'),{textContent:'⚔ New battle',onclick:go}));go()}});
-const TH=['legend','english','emerald','pearl'],REPO=/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol=='file:',HOME=REPO?'index.html':'https://claude.ai/artifact/A6MmpqCRisEvoUkRcc9PT7';
+const TH=['legend','english','emerald','pearl'],REPO=/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)||location.protocol=='file:',HOME=REPO?'index.html':'index.html';
 function setTh(k){document.documentElement.dataset.theme=k;try{localStorage.setItem('gth',k)}catch(e){}$('#hl').href=HOME+'#'+k}
 let k=location.hash.slice(1);if(!TH.includes(k)){k='legend';try{k=localStorage.getItem('gth')||k}catch(e){}}setTh(TH.includes(k)?k:'legend');
 $('#tg').onclick=()=>setTh(TH[(TH.indexOf(document.documentElement.dataset.theme)+1)%3]);
-</script><script>(function(){var U={h:'https://claude.ai/artifact/A6MmpqCRisEvoUkRcc9PT7',g:'https://claude.ai/artifact/XmQEd5zYStsJj7rVWLmeSN',s:'https://claude.ai/artifact/9U8t5r5GpbV1sYitK9tYHN'};function u(){var k=document.documentElement.dataset.theme;document.querySelectorAll('#nav a[data-p]').forEach(function(a){a.href=U[a.dataset.p]+'#'+k})}
+</script><script>(function(){var U={h:'index.html',g:'grammer.html',s:'skills.html'};function u(){var k=document.documentElement.dataset.theme;document.querySelectorAll('#nav a[data-p]').forEach(function(a){a.href=U[a.dataset.p]+'#'+k})}
 new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});u()})()</script></body></html>
