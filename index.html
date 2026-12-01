@@ -13,7 +13,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes fl{to{transform:translate(6vw,5vh) scale(1.12)}}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:10px;padding:10px clamp(14px,4vw,48px);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
 .logo{font:900 18px 'Playfair Display',Georgia,serif;letter-spacing:.04em}.logo i{color:var(--a2);font-style:normal}
-.sp{flex:1}.dots{display:flex;gap:8px}.dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0;transition:.2s}
+.sp{flex:1}.nl{border:1px solid var(--bd);background:var(--s);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--t);text-decoration:none;white-space:nowrap}.nl.cur{background:var(--a);color:#fff;border-color:var(--a)}.logo{margin-right:8px}.dots{display:flex;gap:8px}.dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0;transition:.2s}
 .dots button.on{border-color:var(--t);transform:scale(1.18)}
 main{position:relative;z-index:1;min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,56px);padding:clamp(24px,6vh,70px) clamp(14px,4vw,48px)}
 .hero{text-align:center}.tag{display:inline-block;border:1px solid var(--bd);background:var(--s);padding:5px 16px;border-radius:99px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--a2)}
@@ -36,22 +36,22 @@ h1{font:900 clamp(44px,9.5vw,128px)/1.02 'Playfair Display',Georgia,serif;margin
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="orb o1"></div><div class="orb o2"></div>
-<nav><div class="logo">English <i>Skills</i> (1)</div><div class="sp"></div><div class="dots" id="dots" role="group" aria-label="Theme"></div></nav>
+<nav><div class="logo">English <i>Skills</i> (1)</div><a class="nl cur" href="#">🏠 Home</a><a class="nl" id="ng" target="_blank" rel="noopener" href="https://claude.ai/artifact/XmQEd5zYStsJj7rVWLmeSN">📖 Grammar</a><a class="nl" id="ns" target="_blank" rel="noopener" href="https://claude.ai/artifact/9U8t5r5GpbV1sYitK9tYHN">✨ Skills</a><div class="sp"></div><div class="dots" id="dots" role="group" aria-label="Theme"></div></nav>
 <main>
 <section class="hero"><span class="tag">✦ Welcome ✦</span><h1>English Skills (1)</h1><p class="lead" id="lead"></p>
 <div class="stats"><div><b data-n="2">0</b><span>Pages</span></div><div><b data-n="6">0</b><span>Grammar units</span></div><div><b data-n="6">0</b><span>Skill topics</span></div></div></section>
 <section class="grid">
-<a class="card" id="gc" data-k="g" target="_blank" rel="noopener" href="https://claude.ai/artifact/DaKnHmpHyXM2d683arZKqe"><span class="seen">✓ Visited</span><div class="num">01</div><h2>Grammar</h2><p>Rules, book exercises and battles to master every unit.</p><div class="chips"><span>Unit 1</span><span>Unit 3</span><span>Unit 5</span><span>Unit 10</span><span>Unit 11</span><span>Unit 13</span></div><div class="go">Open page <em>→</em></div></a>
-<a class="card" id="sc" data-k="s" target="_blank" rel="noopener" href="https://claude.ai/artifact/PvWfqYrKB1viair5nkcLbU"><span class="seen">✓ Visited</span><div class="num">02</div><h2>Skills</h2><p>Practical reading and vocabulary skills you can use right away.</p><div class="chips"><span>Reading methods</span><span>Dictionary</span><span>Linking ideas</span><span>Synonyms</span><span>Newspaper articles</span><span>Word-building</span></div><div class="go">Open page <em>→</em></div></a>
+<a class="card" id="gc" data-k="g" target="_blank" rel="noopener" href="https://claude.ai/artifact/XmQEd5zYStsJj7rVWLmeSN"><span class="seen">✓ Visited</span><div class="num">01</div><h2>Grammar</h2><p>Rules, book exercises and battles to master every unit.</p><div class="chips"><span>Unit 1</span><span>Unit 3</span><span>Unit 5</span><span>Unit 10</span><span>Unit 11</span><span>Unit 13</span></div><div class="go">Open page <em>→</em></div></a>
+<a class="card" id="sc" data-k="s" target="_blank" rel="noopener" href="https://claude.ai/artifact/9U8t5r5GpbV1sYitK9tYHN"><span class="seen">✓ Visited</span><div class="num">02</div><h2>Skills</h2><p>Practical reading and vocabulary skills you can use right away.</p><div class="chips"><span>Reading methods</span><span>Dictionary</span><span>Linking ideas</span><span>Synonyms</span><span>Newspaper articles</span><span>Word-building</span></div><div class="go">Open page <em>→</em></div></a>
 </section>
 <section class="tip"><p id="tp"></p><button id="nt">💡 New tip</button></section>
 </main>
 <script>
 const TH=[['legend','#e11d2e'],['english','#c8102e'],['emerald','#10b981'],['pearl','#4f46e5']],D=document.getElementById('dots'),H=document.documentElement;
-const L={g:'https://claude.ai/artifact/DaKnHmpHyXM2d683arZKqe',s:'https://claude.ai/artifact/PvWfqYrKB1viair5nkcLbU'};
+const L={g:'https://claude.ai/artifact/XmQEd5zYStsJj7rVWLmeSN',s:'https://claude.ai/artifact/9U8t5r5GpbV1sYitK9tYHN'};
 function setTh(k){H.dataset.theme=k;try{localStorage.setItem('es1',k)}catch(e){}
 [...D.children].forEach(b=>b.classList.toggle('on',b.dataset.k==k));
-document.getElementById('gc').href=L.g+'#'+k;document.getElementById('sc').href=L.s+'#'+k}
+document.getElementById('gc').href=L.g+'#'+k;document.getElementById('sc').href=L.s+'#'+k;document.getElementById('ng').href=L.g+'#'+k;document.getElementById('ns').href=L.s+'#'+k}
 D.innerHTML=TH.map(x=>`<button data-k="${x[0]}" title="${x[0]}" style="background:${x[1]}"></button>`).join('');
 D.onclick=e=>e.target.dataset.k&&setTh(e.target.dataset.k);
 let k=location.hash.slice(1);
